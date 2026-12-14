@@ -3,6 +3,13 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
 
+// Import routes
+const wasteCategoryRoutes = require("./routes/wasteCategoryRoutes");
+const rewardRoutes = require("./routes/rewardRoutes");
+
+// Import error middleware
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+
 dotenv.config();
 
 const app = express();
@@ -11,7 +18,7 @@ const app = express();
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
-  })
+  }),
 );
 
 app.use(express.json());
@@ -31,13 +38,21 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// API routes
+app.use("/api/categories", wasteCategoryRoutes);
+app.use("/api/rewards", rewardRoutes);
+
+// Error handling middleware
+app.use(notFound);
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 5000;
 
-// Start server after database connection
+// Start server
 const startServer = async () => {
   await connectDB();
 
-  app.listen(PORT, () => {
+  app.listen(PORT, "localhost", () => {
     console.log(`Server running on port ${PORT}`);
   });
 };

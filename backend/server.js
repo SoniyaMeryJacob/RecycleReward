@@ -22,6 +22,8 @@ const adminRoutes = require("./routes/adminRoutes");
 const pickupRoutes = require("./routes/pickupRoutes");
 const walletRoutes = require("./routes/walletRoutes");
 const redemptionRoutes = require("./routes/redemptionRoutes");
+const residentRoutes = require("./routes/residentRoutes");
+
 // Error middleware
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
@@ -58,6 +60,8 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/pickups", pickupRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/redemptions", redemptionRoutes);
+app.use("/api/resident", residentRoutes);
+
 // Error handling
 app.use(notFound);
 app.use(errorHandler);
@@ -85,9 +89,9 @@ const startServer = async () => {
 
     console.log("All models initialized");
 
-    app.listen(PORT, "localhost", () => {
-      console.log(`Server running on port ${PORT}`);
-    });
+app.listen(PORT, "127.0.0.1", () => {
+  console.log(`Server running on http://127.0.0.1:${PORT}`);
+});
   } catch (error) {
     console.error(error.message);
     process.exit(1);

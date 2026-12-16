@@ -9,7 +9,7 @@ const completePickup = async (req, res, next) => {
   let session;
 
   try {
-    const { actualWeight } = req.body;
+    const { actualWeight, categoryId } = req.body;
 
     // Validate actual weight
     if (
@@ -19,6 +19,12 @@ const completePickup = async (req, res, next) => {
     ) {
       res.status(400);
       throw new Error("Enter a valid actual waste weight");
+    }
+
+    // Validate confirmed category
+    if (!mongoose.isObjectIdOrHexString(categoryId)) {
+      res.status(400);
+      throw new Error("Confirm a valid waste category");
     }
 
     session = await mongoose.startSession();
@@ -38,10 +44,15 @@ const completePickup = async (req, res, next) => {
         throw new Error("Pickup is unavailable or already completed");
       }
 
-      // Get waste category
-      const category = await WasteCategory.findById(pickup.categoryId).session(
-        session,
-      );
+      // Confirm the original waste category
+      if (!pickup.categoryId.equals(categoryId)) {
+        res.status(400);
+        throw new Error("Confirmed category does not match pickup category");
+      }
+
+      // Get confirmed waste category
+      const category =
+        await WasteCategory.findById(categoryId).session(session);
 
       if (!category) {
         res.status(404);
@@ -103,6 +114,7 @@ const completePickup = async (req, res, next) => {
 
       result = {
         pickup,
+        confirmedCategory: category.name,
         pointsEarned: points,
         pointsBalance: resident.pointsBalance,
       };
@@ -110,7 +122,7 @@ const completePickup = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "Pickup completed and points credited",
+      message: "Waste verified and points credited",
       data: result,
     });
   } catch (error) {

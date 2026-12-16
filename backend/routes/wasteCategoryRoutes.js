@@ -8,21 +8,20 @@ const {
   deleteCategory,
 } = require("../controllers/wasteCategoryController");
 
+const { protect, authorize } = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
-// Get all categories
-router.get("/", getCategories);
+// Authenticated users
+router.get("/", protect, getCategories);
 
-// Get a single category
-router.get("/:id", getCategoryById);
+router.get("/:id", protect, getCategoryById);
 
-// Create a category
-router.post("/", createCategory);
+// Administrator only
+router.post("/", protect, authorize("admin"), createCategory);
 
-// Update a category
-router.put("/:id", updateCategory);
+router.put("/:id", protect, authorize("admin"), updateCategory);
 
-// Deactivate a category
-router.delete("/:id", deleteCategory);
+router.delete("/:id", protect, authorize("admin"), deleteCategory);
 
 module.exports = router;

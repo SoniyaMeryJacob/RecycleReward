@@ -8,21 +8,38 @@ const {
   deleteReward,
 } = require("../controllers/rewardController");
 
+const {
+  protect,
+  authorize,
+} = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
-// Get all rewards
-router.get("/", getRewards);
+// Authenticated users
+router.get("/", protect, getRewards);
 
-// Get a single reward
-router.get("/:id", getRewardById);
+router.get("/:id", protect, getRewardById);
 
-// Create a reward
-router.post("/", createReward);
+// Administrator only
+router.post(
+  "/",
+  protect,
+  authorize("admin"),
+  createReward
+);
 
-// Update a reward
-router.put("/:id", updateReward);
+router.put(
+  "/:id",
+  protect,
+  authorize("admin"),
+  updateReward
+);
 
-// Deactivate a reward
-router.delete("/:id", deleteReward);
+router.delete(
+  "/:id",
+  protect,
+  authorize("admin"),
+  deleteReward
+);
 
 module.exports = router;

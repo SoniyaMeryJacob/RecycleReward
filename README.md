@@ -6,12 +6,14 @@ that encourages residents to recycle waste and earn reward points.
 ## Features
 
 ### Admin
+
 - View dashboard statistics
 - Manage waste categories and rewards
 - Manage recycling partners
 - Monitor pickup requests
 
 ### Resident
+
 - Register and log in
 - Request and track waste pickups
 - Earn recycling points
@@ -19,6 +21,7 @@ that encourages residents to recycle waste and earn reward points.
 - Redeem rewards and receive vouchers
 
 ### Recycling Partner
+
 - View available pickup requests
 - Accept and complete pickups
 - Record actual waste weight
@@ -41,25 +44,46 @@ that encourages residents to recycle waste and earn reward points.
 ```bash
 cd backend
 npm install
-npm run dev
 ```
 
-Configure the environment variables using `.env.example`
-before starting the backend. Seed the admin account if required.
+Create a `.env` file inside the backend folder and configure
+the environment variables:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=7d
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
 
 ### Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev
 ```
 
-Create a `.env` file in the frontend folder:
+Create a `.env` file inside the frontend folder:
 
 ```env
 VITE_API_URL=http://127.0.0.1:5000/api
 ```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
 
 ## API Testing
 

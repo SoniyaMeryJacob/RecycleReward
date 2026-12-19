@@ -1,0 +1,135 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Recycle } from "lucide-react";
+import { useRegisterMutation } from "../../features/auth/authApi";
+import "./Login.css";
+
+function Register() {
+  const [register, { isLoading }] = useRegisterMutation();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
+
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    if (formData.password !== confirmPassword) {
+      setError("Passwords do not match");
+      return;
+    }
+
+    try {
+      await register(formData).unwrap();
+
+      setSuccess("Registration successful! Please sign in.");
+
+      setFormData({
+        name: "",
+        email: "",
+        password: "",
+      });
+
+      setConfirmPassword("");
+    } catch (err) {
+      setError(err?.data?.message || "Registration failed");
+    }
+  };
+
+  return (
+    <div className="login-page">
+      <div className="login-card">
+        <div className="login-brand">
+          <Recycle size={42} />
+          <h1>RecycleRewards</h1>
+          <p>Recycle today. Reward tomorrow.</p>
+        </div>
+
+        <h2>Create an account</h2>
+        <p className="login-subtitle">Join your recycling community</p>
+
+        <form onSubmit={handleSubmit}>
+          <div className="login-field">
+            <label htmlFor="name">Full Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Create a password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="confirmPassword">Confirm Password</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              placeholder="Confirm your password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          {error && <p className="login-error">{error}</p>}
+
+          {success && <p className="login-success">{success}</p>}
+
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Registering..." : "Register"}
+          </button>
+        </form>
+
+        <p className="auth-link">
+          Already have an account? <Link to="/login">Sign In</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default Register;

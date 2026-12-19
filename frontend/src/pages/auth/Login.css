@@ -124,3 +124,30 @@
 .auth-link a:hover {
   text-decoration: underline;
 }
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 45px;
+}
+
+.login-card .password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 5px;
+  background: transparent;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+}
+
+.login-card .password-toggle:hover {
+  background: transparent;
+  color: #166534;
+}

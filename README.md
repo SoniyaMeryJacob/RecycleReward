@@ -1,68 +1,78 @@
-# RecycleRewards ♻️
+# RecycleRewards
 
-RecycleRewards is a community recycling management platform that allows residents to schedule waste pickups, earn reward points and redeem simulated rewards.
+RecycleRewards is a community recycling management platform
+that encourages residents to recycle waste and earn reward points.
 
-## Backend Features
+## Features
 
-- User registration and JWT authentication
-- Role-based access (Admin, Resident and Recycling Partner)
-- Waste category and reward management
-- Pickup creation, acceptance and status tracking
-- Waste verification and automatic points calculation
-- Wallet balance and transaction history
-- Reward redemption and voucher generation
-- Admin and resident dashboards
-- Search, filtering and pagination
+### Admin
+- View dashboard statistics
+- Manage waste categories and rewards
+- Manage recycling partners
+- Monitor pickup requests
 
-## Technologies Used
+### Resident
+- Register and log in
+- Request and track waste pickups
+- Earn recycling points
+- View wallet and transaction history
+- Redeem rewards and receive vouchers
 
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JWT
-- bcryptjs
-- Postman
+### Recycling Partner
+- View available pickup requests
+- Accept and complete pickups
+- Record actual waste weight
 
-## Backend Setup
+## Tech Stack
 
-1. Navigate to the backend folder:
+- Frontend: React, Vite, CSS
+- State Management: Redux Toolkit, RTK Query
+- Routing: React Router
+- Backend: Node.js, Express.js
+- Database: MongoDB, Mongoose
+- Authentication: JWT, bcryptjs
+- API Testing: Postman
+- Version Control: Git, GitHub
 
-   ```bash
-   cd backend
-   npm install
-   ```
+## Getting Started
 
-2. Create a `.env` file using `.env.example` as a reference.
+### Backend
 
-3. Create the administrator account:
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-   ```bash
-   node seedAdmin.js
-   ```
+Configure the environment variables using `.env.example`
+before starting the backend. Seed the admin account if required.
 
-4. Start the backend server:
+### Frontend
 
-   ```bash
-   npm run dev
-   ```
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-   Server: http://127.0.0.1:5000
+Create a `.env` file in the frontend folder:
+
+```env
+VITE_API_URL=http://127.0.0.1:5000/api
+```
 
 ## API Testing
 
-The Postman collection is available in the `postman` folder.
+Import the Postman collection available in the `postman` folder.
 
-Import `RecycleRewards.postman_collection.json` into Postman to test the backend APIs. Configure the local credentials before running login requests.
+## Project Highlights
 
-## Project Status
-
-- Requirement Analysis - Completed
-- UI/UX Design - Completed
-- Database Design - Completed
-- Backend Development - Completed
-- Frontend Development - Pending
-- Deployment - Pending
+- Role-based authentication and authorization
+- Responsive user interface
+- REST API integration
+- Automated reward points calculation
+- Centralized state management and API caching
+- Pickup status tracking and pagination
 
 ## Author
 
